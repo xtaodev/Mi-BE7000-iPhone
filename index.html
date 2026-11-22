@@ -40,6 +40,11 @@
       <a href="./be7000-iphone-sing-box.json">查看 JSON</a>
     </div>
     <p>导入时开启「自动更新」。首次使用时，在 sing-box MT 的「工具 → 端点」登录已获授权的 Tailscale 网络。</p>
+    <section aria-labelledby="login-title">
+      <h2 id="login-title">登录页打不开时</h2>
+      <p>在 sing-box MT 启动「BE7000 临时登录」，到「工具 → 端点 → be7000」完成 Tailscale 登录。登录后切回「BE7000 iPhone」并启动分流。</p>
+      <a href="sing-box://import-remote-profile?url=https%3A%2F%2Fxtaoops.github.io%2Fbe7000-iphone-profile%2Fbe7000-iphone-login.json#BE7000%20%E4%B8%B4%E6%97%B6%E7%99%BB%E5%BD%95">导入临时登录配置</a>
+    </section>
     <section aria-labelledby="test-title">
       <h2 id="test-title">检查两个出口</h2>
       <p>更新到最新远程配置后，使用蜂窝网络测试。两条请求分别走直连和 BE7000。</p>

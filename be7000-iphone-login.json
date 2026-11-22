@@ -1,0 +1,49 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "dns-local"
+      }
+    ],
+    "final": "dns-local"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "iphone-tun",
+      "address": ["172.18.0.1/30", "fdfe:dcba:9876::1/126"],
+      "auto_route": true
+    }
+  ],
+  "endpoints": [
+    {
+      "type": "tailscale",
+      "tag": "be7000",
+      "hostname": "iphone-be7000-split",
+      "state_directory": "tailscale-be7000-split",
+      "accept_routes": false,
+      "domain_resolver": "dns-local"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "default_domain_resolver": "dns-local",
+    "rules": [
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      }
+    ],
+    "final": "direct"
+  }
+}
