@@ -130,6 +130,11 @@
         "tag": "be7000-domains",
         "rules": [
           {
+            "domain": [
+              "ipv4.icanhazip.com"
+            ]
+          },
+          {
             "domain_suffix": [
               "cdn-telegram.org",
               "cdninstagram.com",
