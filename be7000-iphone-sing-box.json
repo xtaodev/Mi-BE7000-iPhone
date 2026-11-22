@@ -1,0 +1,245 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "dns-local"
+      },
+      {
+        "type": "https",
+        "tag": "dns-be7000",
+        "server": "1.1.1.1",
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true,
+          "server_name": "cloudflare-dns.com"
+        },
+        "detour": "be7000"
+      },
+      {
+        "type": "fakeip",
+        "tag": "dns-listed",
+        "inet4_range": "198.18.0.0/15"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "be7000-domains",
+        "query_type": [
+          "AAAA",
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": "be7000-domains",
+        "query_type": [
+          "A"
+        ],
+        "action": "route",
+        "server": "dns-listed"
+      },
+      {
+        "rule_set": "be7000-domains",
+        "action": "route",
+        "server": "dns-be7000"
+      }
+    ],
+    "final": "dns-local"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "iphone-tun",
+      "address": [
+        "172.18.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": true
+    }
+  ],
+  "endpoints": [
+    {
+      "type": "tailscale",
+      "tag": "be7000",
+      "hostname": "iphone-be7000-split",
+      "state_directory": "tailscale-be7000-split",
+      "accept_routes": false,
+      "exit_node": "100.100.1.1",
+      "domain_resolver": "dns-local"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "default_domain_resolver": "dns-local",
+    "rules": [
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
+        "action": "sniff",
+        "sniffer": [
+          "http",
+          "tls",
+          "quic"
+        ]
+      },
+      {
+        "rule_set": "be7000-domains",
+        "action": "resolve",
+        "server": "dns-be7000",
+        "strategy": "ipv4_only"
+      },
+      {
+        "rule_set": "be7000-domains",
+        "action": "route",
+        "outbound": "be7000"
+      },
+      {
+        "ip_cidr": [
+          "100.100.1.1/32",
+          "91.105.192.0/23",
+          "91.108.4.0/22",
+          "91.108.8.0/22",
+          "91.108.12.0/22",
+          "91.108.16.0/22",
+          "91.108.20.0/22",
+          "91.108.56.0/22",
+          "149.154.160.0/20",
+          "185.76.151.0/24"
+        ],
+        "action": "route",
+        "outbound": "be7000"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "be7000-domains",
+        "rules": [
+          {
+            "domain_suffix": [
+              "cdn-telegram.org",
+              "cdninstagram.com",
+              "dis.gd",
+              "discord.com",
+              "discord.gg",
+              "discord.media",
+              "discordapp.com",
+              "discordapp.net",
+              "discordcdn.com",
+              "facebook.com",
+              "facebook.net",
+              "fb.com",
+              "fb.me",
+              "fbcdn.net",
+              "fbsbx.com",
+              "gcld-line.com",
+              "ggpht.com",
+              "gmail.com",
+              "goo.gl",
+              "google.ca",
+              "google.com",
+              "google.com.hk",
+              "googleapis.com",
+              "googleusercontent.com",
+              "googlevideo.com",
+              "gstatic.com",
+              "instagr.am",
+              "instagram.com",
+              "lin.ee",
+              "line-apps.com",
+              "line-cdn.net",
+              "line-scdn.net",
+              "line.me",
+              "line.naver.jp",
+              "m.me",
+              "messenger.com",
+              "muscdn.com",
+              "musical.ly",
+              "redd.it",
+              "reddit.com",
+              "redditmedia.com",
+              "redditstatic.com",
+              "sc-cdn.net",
+              "sc-static.net",
+              "signal.art",
+              "signal.group",
+              "signal.link",
+              "signal.me",
+              "signal.org",
+              "signal.tube",
+              "snap.com",
+              "snapchat.com",
+              "t.co",
+              "t.me",
+              "telegra.ph",
+              "telegram-cdn.org",
+              "telegram.me",
+              "telegram.org",
+              "telesco.pe",
+              "threads.com",
+              "threads.net",
+              "tik-tokapi.com",
+              "tiktok-row.net",
+              "tiktok.com",
+              "tiktokcdn-eu.com",
+              "tiktokcdn-us.com",
+              "tiktokcdn-us.com.edgesuite.net",
+              "tiktokcdn.com",
+              "tiktokcdn.com.akamaized.net",
+              "tiktokcdn.com.edgesuite.net",
+              "tiktokd.net",
+              "tiktokd.org",
+              "tiktokeu-cdn.com",
+              "tiktokrow-cdn.com",
+              "tiktokstaticb.com",
+              "tiktokv.com",
+              "tiktokv.com.edgekey.net",
+              "tiktokv.com.edgesuite.net",
+              "tiktokv.eu",
+              "tiktokv.us",
+              "tiktokvapp.com",
+              "tiktokw.eu",
+              "tiktokw.us",
+              "ttcdn-us.com",
+              "ttlivecdn.com",
+              "ttoverseaus.net",
+              "ttwstatic.com",
+              "twimg.com",
+              "twitter.com",
+              "wa.me",
+              "whatsapp.com",
+              "whatsapp.net",
+              "x.com",
+              "youtu.be",
+              "youtube-nocookie.com",
+              "youtube.com",
+              "ytimg.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "final": "direct"
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "path": "be7000-split-cache.db",
+      "store_fakeip": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BE7000 iPhone 分流配置</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      padding: clamp(2rem, 10vw, 7rem) 1.5rem;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 { font-size: clamp(1.65rem, 6vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 1.5rem 0; }
+    .import {
+      padding: .65rem 1rem;
+      border-radius: .55rem;
+      background: #1454b0;
+      color: white;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .import:hover { background: #103f82; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>BE7000 iPhone 分流配置</h1>
+    <p>指定网站经 Tailscale 使用 BE7000 出口，其余流量走手机当前的网络。</p>
+    <div class="actions">
+      <a class="import" href="sing-box://import-remote-profile?url=https%3A%2F%2Fxtaoops.github.io%2Fbe7000-iphone-profile%2Fbe7000-iphone-sing-box.json#BE7000%20iPhone">在 sing-box MT 导入</a>
+      <a href="./be7000-iphone-sing-box.json">查看 JSON</a>
+    </div>
+    <p>导入时开启「自动更新」。首次使用时，在 sing-box MT 的「工具 → 端点」登录已获授权的 Tailscale 网络。</p>
+  </main>
+</body>
+</html>
