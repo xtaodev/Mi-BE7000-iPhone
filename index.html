@@ -39,24 +39,27 @@
       <a class="import" href="sing-box://import-remote-profile?url=https%3A%2F%2Fxtaoops.github.io%2Fbe7000-iphone-profile%2Fbe7000-iphone-sing-box.json#BE7000%20iPhone">在 sing-box MT 导入</a>
       <a href="./be7000-iphone-sing-box.json">查看 JSON</a>
     </div>
-    <p>导入时开启「自动更新」。首次使用时，在 sing-box MT 的「工具 → 端点」登录已获授权的 Tailscale 网络。</p>
+    <p>导入时开启「自动更新」。首次使用时，在 sing-box MT 的「工具 → 端点」打开 Tailscale 授权页。</p>
     <section aria-labelledby="login-title">
       <h2 id="login-title">登录页打不开时</h2>
-      <p>在 sing-box MT 启动「BE7000 临时登录」，到「工具 → 端点 → be7000」完成 Tailscale 登录。登录后切回「BE7000 iPhone」并启动分流。</p>
+      <p>打开授权页后先保留 Safari 标签。回到 sing-box MT 停止分流，再刷新 Safari 完成登录。登录后重新启动「BE7000 iPhone」。</p>
+      <p>也可以启动「BE7000 临时登录」，到「工具 → 端点 → be7000」授权，再切回「BE7000 iPhone」。</p>
       <a href="sing-box://import-remote-profile?url=https%3A%2F%2Fxtaoops.github.io%2Fbe7000-iphone-profile%2Fbe7000-iphone-login.json#BE7000%20%E4%B8%B4%E6%97%B6%E7%99%BB%E5%BD%95">导入临时登录配置</a>
     </section>
     <section aria-labelledby="test-title">
       <h2 id="test-title">检查两个出口</h2>
-      <p>更新到最新远程配置后，使用蜂窝网络测试。两条请求分别走直连和 BE7000。</p>
+      <p>在 sing-box MT 的配置列表中选中标有「远程」的「BE7000 iPhone」，确认蓝色勾选，再使用蜂窝网络测试。</p>
       <button id="test" type="button">测试公网 IP</button>
       <dl class="addresses" aria-live="polite">
         <dt>直连</dt><dd id="direct">待测试</dd>
         <dt>BE7000</dt><dd id="be7000">待测试</dd>
       </dl>
+      <p id="test-status" role="status" hidden></p>
     </section>
   </main>
   <script>
     const button = document.getElementById('test');
+    const status = document.getElementById('test-status');
 
     async function checkAddress(elementId, url) {
       const result = document.getElementById(elementId);
@@ -73,17 +76,26 @@
           throw new Error('Expected an IPv4 address');
         }
         result.textContent = address;
+        return address;
       } catch {
         result.textContent = '连接或响应失败';
+        return null;
       }
     }
 
     button.addEventListener('click', async () => {
       button.disabled = true;
-      await Promise.all([
+      status.hidden = true;
+      const [direct, be7000] = await Promise.all([
         checkAddress('direct', 'https://api.ipify.org/'),
         checkAddress('be7000', 'https://ipv4.icanhazip.com/'),
       ]);
+      if (direct && be7000) {
+        status.textContent = direct === be7000
+          ? '两个地址相同。请确认蓝色勾选在远程配置「BE7000 iPhone」，再重启连接。'
+          : '两个地址不同。';
+        status.hidden = false;
+      }
       button.disabled = false;
     });
   </script>
